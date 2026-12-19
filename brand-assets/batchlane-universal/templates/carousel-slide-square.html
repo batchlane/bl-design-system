@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Batchlane</title><style>
+:root{--font:Geist;--bg:#F8FAFC;--ink:#0F172A;--muted:#475569;--accent:#2563EB;--accent-soft:#EFF6FF;--on-accent:#FFFFFF;--card:#FFFFFF;--border:#E2E8F0;--bar:#1A2B4A;--barh:8px;--r-card:16px;}
+/* Batchlane brand asset library - shared base (all tokens are CSS variables per product) */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font),sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased}
+body.sq{--W:1080px;--H:1080px}
+body.wide{--W:1600px;--H:900px}
+body.story{--W:1080px;--H:1920px}
+body.xh{--W:1500px;--H:500px}
+body.li{--W:1584px;--H:396px}
+body.fb{--W:820px;--H:312px}
+body.av{--W:1024px;--H:1024px}
+.frame{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:var(--bg)}
+.topbar{position:absolute;left:0;right:0;top:0;height:var(--barh,10px);background:var(--bar)}
+svg.ic{display:block;flex:none}
+.wm{display:block}
+/* ---------- post frames ---------- */
+.post{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--pt) var(--px) var(--pb)}
+.sq .post{--pt:62px;--px:72px;--pb:56px}
+.wide .post{--pt:58px;--px:80px;--pb:50px}
+.story .post{--pt:270px;--px:80px;--pb:270px}
+.head{display:flex;align-items:center;justify-content:space-between;flex:none}
+.head .meta{font-size:24px;font-weight:500;color:var(--muted)}
+.story .head .meta{font-size:26px}
+.body{flex:1;display:flex;min-height:0}
+.foot{display:flex;align-items:center;justify-content:space-between;flex:none}
+.foot .tag{font-size:30px;font-weight:400;color:var(--ink)}
+.story .foot .tag{font-size:34px}
+.foot .dom{font-size:28px;font-weight:600;color:var(--accent)}
+h1{font-weight:700;line-height:1.1;color:var(--ink);letter-spacing:-0.01em}
+.sq h1{font-size:64px}
+.wide h1{font-size:64px}
+.story h1{font-size:76px}
+.lead{font-weight:400;color:var(--muted);line-height:1.35}
+.sq .lead{font-size:30px}
+.wide .lead{font-size:30px}
+.story .lead{font-size:34px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--accent);font-size:24px}
+.story .eyebrow{font-size:28px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:10px 20px;font-weight:500;font-size:24px;background:var(--card);border:1px solid var(--border);color:var(--ink)}
+/* ---------- workflow ---------- */
+.wf{display:flex;gap:28px;width:100%}
+.story .wf,.sq .wf{flex-direction:column;gap:24px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card,20px);padding:32px;display:flex;flex-direction:column;gap:20px;position:relative;flex:1}
+.sq .step,.story .step{flex-direction:row;align-items:center;gap:32px;padding:28px 32px}
+.step .num{width:56px;height:56px;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;flex:none}
+.step .ico{width:72px;height:72px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.step h3{font-size:32px;font-weight:600;line-height:1.2;color:var(--ink)}
+.step p{font-size:24px;line-height:1.35;color:var(--muted);margin-top:6px}
+.step .mini{margin-top:auto;border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:16px 18px;display:flex;align-items:center;gap:14px;font-size:21px;color:var(--muted)}
+.sq .step .mini,.story .step .mini{margin:0 0 0 auto;min-width:300px}
+.story .step .mini{min-width:280px}
+.conn{display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
+.sq .conn,.story .conn{display:none}
+/* ---------- carousel ---------- */
+.badge{display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:26px;color:var(--accent)}
+.badge b{width:54px;height:54px;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:24px}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:999px;background:var(--border);display:block}
+.dots i.on{background:var(--accent);width:32px}
+/* ---------- banners ---------- */
+.banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--bpx)}
+.xh{--bpx:110px}.li{--bpx:96px}.fb{--bpx:56px}
+.banner .left{display:flex;flex-direction:column;gap:22px;z-index:2}
+.banner h2{font-weight:700;line-height:1.1;letter-spacing:-0.01em;color:var(--ink)}
+.xh .banner h2{font-size:56px}.li .banner h2{font-size:46px}.fb .banner h2{font-size:34px}
+.banner .sub{font-weight:500;color:var(--accent)}
+.xh .banner .sub{font-size:30px}.li .banner .sub{font-size:26px}.fb .banner .sub{font-size:21px}
+.banner .dom{font-weight:500;color:var(--muted)}
+.xh .banner .dom{font-size:26px}.li .banner .dom{font-size:24px}.fb .banner .dom{font-size:19px}
+
+
+</style></head><body class="sq"><div class="frame"><div class="topbar"></div><div class="post"><div class="head"><img class="wm" src="../wordmark-light.svg" style="height:38px"><span class="badge"><b>01</b>Overview</span></div>
+<div class="body" style="flex-direction:column;justify-content:center;gap:44px">
+ <div style="display:flex;flex-direction:column;gap:18px"><h1>Trade and catalog tools,<br>built by Batchlane.</h1><p class="lead">Products, catalogs, and regional marketplaces.</p></div>
+ <div style="width:100%;background:#fff;border:1px solid #E2E8F0;border-radius:22.0px;overflow:hidden;display:flex;box-shadow:0 24.0px 48.0px rgba(15,23,42,.08)"><div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16.0px;padding:36.0px 22.0px;border-right:1px solid #E2E8F0;">
+<div style="width:84.0px;height:84.0px;border-radius:20.0px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44.0" height="44.0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 3v18"/><path d="M11.5 8h5M11.5 11.5h5M11.5 15h3"/>
+</svg>
+</div>
+<div style="display:flex;flex-direction:column;gap:6.0px"><span style="font-size:30.0px;font-weight:600;color:#0F172A">Catalogs</span><span style="font-size:22.0px;color:#475569;line-height:1.3">Organize and share products</span></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16.0px;padding:36.0px 22.0px;border-right:1px solid #E2E8F0;">
+<div style="width:84.0px;height:84.0px;border-radius:20.0px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44.0" height="44.0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3l9 4.8-9 4.8-9-4.8z"/><path d="M3 12.2l9 4.8 9-4.8"/><path d="M3 16.4l9 4.8 9-4.8"/>
+</svg>
+</div>
+<div style="display:flex;flex-direction:column;gap:6.0px"><span style="font-size:30.0px;font-weight:600;color:#0F172A">Products</span><span style="font-size:22.0px;color:#475569;line-height:1.3">Keep items and sets ready</span></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16.0px;padding:36.0px 22.0px;">
+<div style="width:84.0px;height:84.0px;border-radius:20.0px;background:#EFF6FF;color:#2563EB;display:flex;align-items:center;justify-content:center"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44.0" height="44.0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 3.8 5.5 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.5-3.8-9S9.4 5.5 12 3z"/>
+</svg>
+</div>
+<div style="display:flex;flex-direction:column;gap:6.0px"><span style="font-size:30.0px;font-weight:600;color:#0F172A">Marketplaces</span><span style="font-size:22.0px;color:#475569;line-height:1.3">Connect across regions</span></div></div></div>
+</div>
+<div class="foot"><span class="tag">batchlane.com</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div></div></div></div></body></html>
