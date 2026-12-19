@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>BL Catalog</title><style>
+:root{--font:Inter;--bg:#F6F1EC;--ink:#2B2B2B;--muted:#6B6259;--accent:#C65D3B;--accent-soft:#F1E2D9;--on-accent:#FFFFFF;--card:#FFFFFF;--border:#E4D8D1;--bar:#C65D3B;--barh:10px;--r-card:20px;}
+/* Batchlane brand asset library - shared base (all tokens are CSS variables per product) */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font),sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased}
+body.sq{--W:1080px;--H:1080px}
+body.wide{--W:1600px;--H:900px}
+body.story{--W:1080px;--H:1920px}
+body.xh{--W:1500px;--H:500px}
+body.li{--W:1584px;--H:396px}
+body.fb{--W:820px;--H:312px}
+body.av{--W:1024px;--H:1024px}
+.frame{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:var(--bg)}
+.topbar{position:absolute;left:0;right:0;top:0;height:var(--barh,10px);background:var(--bar)}
+svg.ic{display:block;flex:none}
+.wm{display:block}
+/* ---------- post frames ---------- */
+.post{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--pt) var(--px) var(--pb)}
+.sq .post{--pt:62px;--px:72px;--pb:56px}
+.wide .post{--pt:58px;--px:80px;--pb:50px}
+.story .post{--pt:270px;--px:80px;--pb:270px}
+.head{display:flex;align-items:center;justify-content:space-between;flex:none}
+.head .meta{font-size:24px;font-weight:500;color:var(--muted)}
+.story .head .meta{font-size:26px}
+.body{flex:1;display:flex;min-height:0}
+.foot{display:flex;align-items:center;justify-content:space-between;flex:none}
+.foot .tag{font-size:30px;font-weight:400;color:var(--ink)}
+.story .foot .tag{font-size:34px}
+.foot .dom{font-size:28px;font-weight:600;color:var(--accent)}
+h1{font-weight:700;line-height:1.1;color:var(--ink);letter-spacing:-0.01em}
+.sq h1{font-size:64px}
+.wide h1{font-size:64px}
+.story h1{font-size:76px}
+.lead{font-weight:400;color:var(--muted);line-height:1.35}
+.sq .lead{font-size:30px}
+.wide .lead{font-size:30px}
+.story .lead{font-size:34px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--accent);font-size:24px}
+.story .eyebrow{font-size:28px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:10px 20px;font-weight:500;font-size:24px;background:var(--card);border:1px solid var(--border);color:var(--ink)}
+/* ---------- workflow ---------- */
+.wf{display:flex;gap:28px;width:100%}
+.story .wf,.sq .wf{flex-direction:column;gap:24px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card,20px);padding:32px;display:flex;flex-direction:column;gap:20px;position:relative;flex:1}
+.sq .step,.story .step{flex-direction:row;align-items:center;gap:32px;padding:28px 32px}
+.step .num{width:56px;height:56px;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;flex:none}
+.step .ico{width:72px;height:72px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.step h3{font-size:32px;font-weight:600;line-height:1.2;color:var(--ink)}
+.step p{font-size:24px;line-height:1.35;color:var(--muted);margin-top:6px}
+.step .mini{margin-top:auto;border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:16px 18px;display:flex;align-items:center;gap:14px;font-size:21px;color:var(--muted)}
+.sq .step .mini,.story .step .mini{margin:0 0 0 auto;min-width:300px}
+.story .step .mini{min-width:280px}
+.conn{display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
+.sq .conn,.story .conn{display:none}
+/* ---------- carousel ---------- */
+.badge{display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:26px;color:var(--accent)}
+.badge b{width:54px;height:54px;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:24px}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:999px;background:var(--border);display:block}
+.dots i.on{background:var(--accent);width:32px}
+/* ---------- banners ---------- */
+.banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--bpx)}
+.xh{--bpx:110px}.li{--bpx:96px}.fb{--bpx:56px}
+.banner .left{display:flex;flex-direction:column;gap:22px;z-index:2}
+.banner h2{font-weight:700;line-height:1.1;letter-spacing:-0.01em;color:var(--ink)}
+.xh .banner h2{font-size:56px}.li .banner h2{font-size:46px}.fb .banner h2{font-size:34px}
+.banner .sub{font-weight:500;color:var(--accent)}
+.xh .banner .sub{font-size:30px}.li .banner .sub{font-size:26px}.fb .banner .sub{font-size:21px}
+.banner .dom{font-weight:500;color:var(--muted)}
+.xh .banner .dom{font-size:26px}.li .banner .dom{font-size:24px}.fb .banner .dom{font-size:19px}
+
+
+/* Look B VR-0 tokens for in-app mockups */
+.phone{background:#2B2B2B;border-radius:64px;padding:16px;flex:none;box-shadow:0 30px 60px rgba(43,43,43,.14)}
+.screen{background:#FAF9F6;border-radius:50px;overflow:hidden;position:relative;display:flex;flex-direction:column;color:#241F19}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:22px 36px 6px;font-size:17px;font-weight:600;color:#241F19}
+.sbar .dots{display:flex;gap:6px}.sbar .dots i{width:9px;height:9px;border-radius:9px;background:#241F19;display:block;opacity:.8}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px 10px}
+.appbar .t{font-size:30px;font-weight:600}
+.appbar .sync{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:#6B6558;background:#F3F0E9;border-radius:999px;padding:7px 14px}
+.searchf{margin:8px 28px 14px;height:52px;border:1px solid #B8B2A3;border-radius:12px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;color:#8A8476;font-size:18px}
+.filters{display:flex;gap:10px;padding:0 28px 14px}
+.filters span{border-radius:999px;padding:8px 16px;font-size:16px;font-weight:500;border:1px solid #DCD6C8;color:#6B6558;background:#fff}
+.filters span.on{background:#C2542E;border-color:#C2542E;color:#FDF9F2}
+.list{margin:0 28px;background:#fff;border:1px solid #DCD6C8;border-radius:16px;overflow:hidden}
+.prow{display:flex;align-items:center;gap:16px;padding:16px 18px;border-bottom:1px solid #DCD6C8}
+.prow:last-child{border-bottom:none}
+.thumb{width:64px;height:64px;border-radius:10px;background:#E8DDD6;flex:none}
+.thumb.a{background:#E8C4B5}
+.lines{flex:1;display:flex;flex-direction:column;gap:9px}
+.lines b{display:block;height:12px;border-radius:6px;background:#D9CBC3}
+.lines u{display:block;height:10px;border-radius:5px;background:#E8DDD6;text-decoration:none}
+.pill{border-radius:999px;padding:6px 13px;font-size:15px;font-weight:600;flex:none}
+.pill.ready{background:#E4F0E6;color:#2C6138}
+.pill.low{background:#FBEEDC;color:#7A5312}
+.pill.info{background:#E6ECF3;color:#2E4C6B}
+.actions{margin:16px 28px 0;display:flex;gap:12px}
+.actions div{flex:1;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:600}
+.actions .pdf{background:#C2542E;color:#FDF9F2}
+.actions .wa{background:#fff;border:1.5px solid #C2542E;color:#C2542E}
+.nav{position:absolute;left:24px;right:24px;bottom:22px;height:72px;border-radius:24px;background:rgba(250,249,246,.86);border:1px solid #DCD6C8;display:flex;align-items:center;justify-content:space-around;backdrop-filter:blur(20px)}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:500;color:#6B6558}
+.nav div.on{color:#C2542E}
+.float{position:absolute;background:#fff;border:1px solid #E4D8D1;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 16px 36px rgba(43,43,43,.10);font-size:22px;font-weight:500;color:#2B2B2B}
+.float small{display:block;font-size:17px;font-weight:400;color:#6B6259;margin-top:2px}
+.float .fi{width:46px;height:46px;border-radius:12px;background:#F1E2D9;color:#C65D3B;display:flex;align-items:center;justify-content:center}
+
+</style></head><body class="sq"><div class="frame"><div class="topbar"></div><div class="post"><div class="head"><img class="wm" src="../wordmark-light.svg" style="height:38px"><span class="badge"><b>02</b>Tip</span></div>
+<div class="body" style="flex-direction:column;justify-content:center;gap:36px">
+ <div style="display:flex;flex-direction:column;gap:18px"><h1>Edit products<br>without signal</h1><p class="lead">Changes are saved on your phone and sync when you are back online.</p></div>
+ <div style="display:flex;gap:28px;align-items:stretch">
+  <div style="flex:1.25;background:#FAF9F6;border:1px solid #E4D8D1;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:26px;font-weight:600;color:#241F19">Catalog</span><span class="sync" style="display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;color:#6B6558;background:#F3F0E9;border-radius:999px;padding:7px 14px"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6558" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2.5 9.2a15 15 0 0 1 19 0"/><path d="M5.5 12.6a10.5 10.5 0 0 1 13 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".9" fill="#6B6558" stroke="none"/><path d="M3.5 3.5l17 17"/>
+</svg>
+Offline</span></div>
+    <div class="list" style="margin:0">
+      <div class="prow"><div class="thumb a"></div><div class="lines"><b style="width:70%"></b><u style="width:42%"></u></div><span class="pill ready">Ready</span></div>
+      <div class="prow"><div class="thumb"></div><div class="lines"><b style="width:58%"></b><u style="width:36%"></u></div><span class="pill" style="background:#F5E4DC;color:#A34424">Edited</span></div>
+      <div class="prow"><div class="thumb"></div><div class="lines"><b style="width:66%"></b><u style="width:40%"></u></div><span class="pill low">Low stock</span></div>
+    </div>
+  </div>
+  <div style="flex:.75;display:flex;flex-direction:column;gap:20px">
+    <div style="flex:1;background:#fff;border:1px solid #E4D8D1;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;justify-content:center"><div style="color:#C65D3B"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><path d="M11 18.5h2"/>
+</svg>
+</div><div style="font-size:26px;font-weight:600">Saved on your phone</div><div style="font-size:21px;color:#6B6259;line-height:1.35">Edits stay on the device until you reconnect.</div></div>
+    <div style="flex:1;background:#fff;border:1px solid #E4D8D1;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;justify-content:center"><div style="color:#C65D3B"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 11a8 8 0 0 0-14.2-4.2L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.2 4.2L20 15.5"/><path d="M20 20v-4.5h-4.5"/>
+</svg>
+</div><div style="font-size:26px;font-weight:600">Syncs later</div><div style="font-size:21px;color:#6B6259;line-height:1.35">Your team sees the update once it syncs.</div></div>
+  </div>
+</div>
+</div>
+<div class="foot"><span class="tag">Your catalog, ready to share.</span><div class="dots"><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></div></div></div></div></body></html>

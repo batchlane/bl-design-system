@@ -1,0 +1,183 @@
+{
+  "generated_at": "2026-12-19",
+  "products": {
+    "uae": {
+      "apple-touch-icon-180x180.png": {
+        "bytes": 2813,
+        "dimensions": "180x180"
+      },
+      "avatar-400x400-light.png": {
+        "bytes": 6058,
+        "dimensions": "400x400"
+      },
+      "avatar-400x400.png": {
+        "bytes": 5936,
+        "dimensions": "400x400"
+      },
+      "avatar-512x512-light.png": {
+        "bytes": 4556,
+        "dimensions": "512x512"
+      },
+      "avatar-512x512.png": {
+        "bytes": 7821,
+        "dimensions": "512x512"
+      },
+      "facebook-cover-820x312.png": {
+        "bytes": 40194,
+        "dimensions": "820x312"
+      },
+      "favicon-32x32.png": {
+        "bytes": 792,
+        "dimensions": "32x32"
+      },
+      "favicon.ico": {
+        "bytes": 2466,
+        "dimensions": "16x16,32x32,48x48"
+      },
+      "icon-192x192.png": {
+        "bytes": 2980,
+        "dimensions": "192x192"
+      },
+      "icon-512x512.png": {
+        "bytes": 7821,
+        "dimensions": "512x512"
+      },
+      "linkedin-banner-1584x396.png": {
+        "bytes": 54588,
+        "dimensions": "1584x396"
+      },
+      "og-1200x630.png": {
+        "bytes": 60827,
+        "dimensions": "1200x630"
+      },
+      "play-icon-512x512.png": {
+        "bytes": 7821,
+        "dimensions": "512x512"
+      },
+      "x-banner-1500x500.png": {
+        "bytes": 65744,
+        "dimensions": "1500x500"
+      }
+    },
+    "india-universal": {
+      "apple-touch-icon-180x180.png": {
+        "bytes": 2803,
+        "dimensions": "180x180"
+      },
+      "avatar-400x400-light.png": {
+        "bytes": 6090,
+        "dimensions": "400x400"
+      },
+      "avatar-400x400.png": {
+        "bytes": 6030,
+        "dimensions": "400x400"
+      },
+      "avatar-512x512-light.png": {
+        "bytes": 4577,
+        "dimensions": "512x512"
+      },
+      "avatar-512x512.png": {
+        "bytes": 7901,
+        "dimensions": "512x512"
+      },
+      "facebook-cover-820x312.png": {
+        "bytes": 39253,
+        "dimensions": "820x312"
+      },
+      "favicon-32x32.png": {
+        "bytes": 788,
+        "dimensions": "32x32"
+      },
+      "favicon.ico": {
+        "bytes": 2489,
+        "dimensions": "16x16,32x32,48x48"
+      },
+      "icon-192x192.png": {
+        "bytes": 2984,
+        "dimensions": "192x192"
+      },
+      "icon-512x512.png": {
+        "bytes": 7901,
+        "dimensions": "512x512"
+      },
+      "linkedin-banner-1584x396.png": {
+        "bytes": 51889,
+        "dimensions": "1584x396"
+      },
+      "og-1200x630.png": {
+        "bytes": 62139,
+        "dimensions": "1200x630"
+      },
+      "play-icon-512x512.png": {
+        "bytes": 7901,
+        "dimensions": "512x512"
+      },
+      "x-banner-1500x500.png": {
+        "bytes": 61397,
+        "dimensions": "1500x500"
+      }
+    },
+    "bl-catalog": {
+      "apple-touch-icon-180x180.png": {
+        "bytes": 4597,
+        "dimensions": "180x180"
+      },
+      "avatar-400x400-light.png": {
+        "bytes": 11690,
+        "dimensions": "400x400"
+      },
+      "avatar-400x400.png": {
+        "bytes": 10387,
+        "dimensions": "400x400"
+      },
+      "avatar-512x512-light.png": {
+        "bytes": 8141,
+        "dimensions": "512x512"
+      },
+      "avatar-512x512.png": {
+        "bytes": 13547,
+        "dimensions": "512x512"
+      },
+      "facebook-cover-820x312.png": {
+        "bytes": 27819,
+        "dimensions": "820x312"
+      },
+      "favicon-32x32.png": {
+        "bytes": 927,
+        "dimensions": "32x32"
+      },
+      "favicon.ico": {
+        "bytes": 2847,
+        "dimensions": "16x16,32x32,48x48"
+      },
+      "icon-192x192.png": {
+        "bytes": 5073,
+        "dimensions": "192x192"
+      },
+      "icon-512x512.png": {
+        "bytes": 13547,
+        "dimensions": "512x512"
+      },
+      "linkedin-banner-1584x396.png": {
+        "bytes": 40975,
+        "dimensions": "1584x396"
+      },
+      "og-1200x630.png": {
+        "bytes": 50484,
+        "dimensions": "1200x630"
+      },
+      "play-feature-1024x500.png": {
+        "bytes": 43110,
+        "dimensions": "1024x500"
+      },
+      "play-icon-512x512.png": {
+        "bytes": 13547,
+        "dimensions": "512x512"
+      },
+      "x-banner-1500x500.png": {
+        "bytes": 50113,
+        "dimensions": "1500x500"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Batchlane India</title><style>
+:root{--font:Geist;--bg:#F8FAFC;--ink:#0F172A;--muted:#475569;--accent:#2563EB;--accent-soft:#EFF6FF;--on-accent:#FFFFFF;--card:#FFFFFF;--border:#E2E8F0;--bar:#1A2B4A;--barh:8px;--r-card:16px;}
+/* Batchlane brand asset library - shared base (all tokens are CSS variables per product) */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font),sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased}
+body.sq{--W:1080px;--H:1080px}
+body.wide{--W:1600px;--H:900px}
+body.story{--W:1080px;--H:1920px}
+body.xh{--W:1500px;--H:500px}
+body.li{--W:1584px;--H:396px}
+body.fb{--W:820px;--H:312px}
+body.av{--W:1024px;--H:1024px}
+.frame{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:var(--bg)}
+.topbar{position:absolute;left:0;right:0;top:0;height:var(--barh,10px);background:var(--bar)}
+svg.ic{display:block;flex:none}
+.wm{display:block}
+/* ---------- post frames ---------- */
+.post{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--pt) var(--px) var(--pb)}
+.sq .post{--pt:62px;--px:72px;--pb:56px}
+.wide .post{--pt:58px;--px:80px;--pb:50px}
+.story .post{--pt:270px;--px:80px;--pb:270px}
+.head{display:flex;align-items:center;justify-content:space-between;flex:none}
+.head .meta{font-size:24px;font-weight:500;color:var(--muted)}
+.story .head .meta{font-size:26px}
+.body{flex:1;display:flex;min-height:0}
+.foot{display:flex;align-items:center;justify-content:space-between;flex:none}
+.foot .tag{font-size:30px;font-weight:400;color:var(--ink)}
+.story .foot .tag{font-size:34px}
+.foot .dom{font-size:28px;font-weight:600;color:var(--accent)}
+h1{font-weight:700;line-height:1.1;color:var(--ink);letter-spacing:-0.01em}
+.sq h1{font-size:64px}
+.wide h1{font-size:64px}
+.story h1{font-size:76px}
+.lead{font-weight:400;color:var(--muted);line-height:1.35}
+.sq .lead{font-size:30px}
+.wide .lead{font-size:30px}
+.story .lead{font-size:34px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--accent);font-size:24px}
+.story .eyebrow{font-size:28px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:10px 20px;font-weight:500;font-size:24px;background:var(--card);border:1px solid var(--border);color:var(--ink)}
+/* ---------- workflow ---------- */
+.wf{display:flex;gap:28px;width:100%}
+.story .wf,.sq .wf{flex-direction:column;gap:24px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card,20px);padding:32px;display:flex;flex-direction:column;gap:20px;position:relative;flex:1}
+.sq .step,.story .step{flex-direction:row;align-items:center;gap:32px;padding:28px 32px}
+.step .num{width:56px;height:56px;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;flex:none}
+.step .ico{width:72px;height:72px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.step h3{font-size:32px;font-weight:600;line-height:1.2;color:var(--ink)}
+.step p{font-size:24px;line-height:1.35;color:var(--muted);margin-top:6px}
+.step .mini{margin-top:auto;border:1px solid var(--border);border-radius:14px;background:var(--bg);padding:16px 18px;display:flex;align-items:center;gap:14px;font-size:21px;color:var(--muted)}
+.sq .step .mini,.story .step .mini{margin:0 0 0 auto;min-width:300px}
+.story .step .mini{min-width:280px}
+.conn{display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
+.sq .conn,.story .conn{display:none}
+/* ---------- carousel ---------- */
+.badge{display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:26px;color:var(--accent)}
+.badge b{width:54px;height:54px;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:24px}
+.dots{display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:999px;background:var(--border);display:block}
+.dots i.on{background:var(--accent);width:32px}
+/* ---------- banners ---------- */
+.banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--bpx)}
+.xh{--bpx:110px}.li{--bpx:96px}.fb{--bpx:56px}
+.banner .left{display:flex;flex-direction:column;gap:22px;z-index:2}
+.banner h2{font-weight:700;line-height:1.1;letter-spacing:-0.01em;color:var(--ink)}
+.xh .banner h2{font-size:56px}.li .banner h2{font-size:46px}.fb .banner h2{font-size:34px}
+.banner .sub{font-weight:500;color:var(--accent)}
+.xh .banner .sub{font-size:30px}.li .banner .sub{font-size:26px}.fb .banner .sub{font-size:21px}
+.banner .dom{font-weight:500;color:var(--muted)}
+.xh .banner .dom{font-size:26px}.li .banner .dom{font-size:24px}.fb .banner .dom{font-size:19px}
+
+
+.browser{background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.10);display:flex;flex-direction:column;flex:none}
+.chrome{height:54px;background:#F1F5F9;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 18px}
+.chrome .tl{display:flex;gap:8px}.chrome .tl i{width:12px;height:12px;border-radius:12px;background:#CBD5E1;display:block}
+.chrome .url{flex:1;height:32px;border-radius:8px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:15px;color:#64748B}
+.bnav{height:68px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.bnav .links{display:flex;gap:28px;font-size:17px;font-weight:500;color:#475569}
+.bnav .links span.on{color:var(--nav-active,var(--accent));font-weight:600}
+.bcontent{padding:26px 28px 28px;display:flex;flex-direction:column;gap:18px;background:#F8FAFC;flex:1}
+.ptitle{font-size:26px;font-weight:700;color:#0F172A}
+.psub{font-size:16px;color:#64748B;margin-top:4px}
+.status{display:flex;align-items:center;gap:14px;border-radius:12px;padding:16px 18px;border:1px solid var(--ok-bd,#A7F3D0);background:var(--ok-bg,#ECFDF5);color:var(--ok-fg,#065F46)}
+.status b{display:block;font-size:18px;font-weight:600}
+.status small{display:block;font-size:15px;margin-top:2px;opacity:.9}
+.tbl.m3 .tr{grid-template-columns:1fr 44px 120px}
+.tbl.m3 .tr span{white-space:nowrap}
+.tbl{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.tbl .tr{display:grid;grid-template-columns:var(--c,1fr 80px 150px 160px);padding:14px 18px;font-size:16px;color:#475569;border-bottom:1px solid var(--border);align-items:center}
+.tbl .tr:last-child{border-bottom:none}
+.tbl .tr.h{background:#F1F5F9;font-weight:600;color:#0F172A;font-size:15px}
+.tbl .tr span:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.tbl .tr.total{font-weight:700;color:#0F172A;background:#fff}
+.item{display:flex;align-items:center;gap:12px}
+.item i{width:36px;height:36px;border-radius:8px;background:#F1F5F9;border:1px solid var(--border);display:block;flex:none}
+.example{font-size:14px;color:#64748B;text-align:right}
+.mcard{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+:root{--ok-bd:#BFDBFE;--ok-bg:#EFF6FF;--ok-fg:#1D4ED8}
+</style></head><body class="sq"><div class="frame"><div class="topbar"></div><div class="post"><div class="head"><img class="wm" src="../wordmark-light.svg" style="height:46px"><span class="meta">India marketplace</span></div>
+<div class="body" style="flex-direction:column;align-items:center;gap:30px;padding-top:26px">
+ <div style="text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center"><h1 style="font-size:58px">Requirements and quotes,<br>in one place</h1><p class="lead">Post what you need and compare supplier replies.</p></div>
+ <div style="flex:none"><div class="browser" style="width:760px;height:560px">
+<div class="chrome"><div class="tl"><i></i><i></i><i></i></div><div class="url"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3l7.5 2.8v5.4c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.8 12.1l2.2 2.2 4.2-4.4"/>
+</svg>
+batchlane.co.in</div></div>
+<div class="bnav"><img class="wm" src="../wordmark-light.svg" style="height:34px"><div class="links"><span class="on">Orders</span><span>Payments</span></div></div>
+<div class="bcontent">
+ <div><div class="ptitle">Requirement details</div><div class="psub">Illustrative example</div></div>
+ <div class="status"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/><path d="M8.2 12.3l2.6 2.6 5-5.3"/>
+</svg>
+<div><b>Quote received</b><small>A supplier replied to your requirement.</small></div></div>
+ <div class="tbl"><div class="tr h"><span>Item</span><span>Qty</span><span>Unit price</span><span>Amount</span></div><div class="tr"><span class="item"><i></i>Lot A</span><span>12</span><span>₹1,250.00</span><span>₹15,000.00</span></div><div class="tr"><span class="item"><i></i>Lot B</span><span>24</span><span>₹860.00</span><span>₹20,640.00</span></div><div class="tr"><span class="item"><i></i>Lot C</span><span>10</span><span>₹1,490.00</span><span>₹14,900.00</span></div><div class="tr total"><span>Total</span><span></span><span></span><span>₹50,540.00</span></div></div>
+ <div class="example">Sample figures for illustration only</div>
+</div></div></div>
+</div><div class="foot"><span class="tag">Batchlane India</span><span class="dom">batchlane.co.in</span></div></div></div></body></html>
