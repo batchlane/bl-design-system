@@ -3,7 +3,7 @@
 | App | Mark | Wordmark on light surfaces |
 | --- | --- | --- |
 | BL Books | ![](svg/books.svg) | ![](svg/books-wordmark.svg) |
-| Batchlane CRM | ![](svg/crm.svg) | ![](svg/crm-wordmark.svg) |
+| BL Networks | ![](svg/networks.svg) | ![](svg/networks-wordmark.svg) |
 | BL Workforce | ![](svg/workforce.svg) | ![](svg/workforce-wordmark.svg) |
 | BL Drive | ![](svg/drive.svg) | ![](svg/drive-wordmark.svg) |
 | Batchlane AI | ![](svg/ai.svg) | ![](svg/ai-wordmark.svg) |
@@ -52,7 +52,15 @@ and an ESM smoke build. Run in a fresh bl-ui checkout with Chrome installed.
 npm ci
 npm install --no-save typescript@5.9 @types/react@19 @types/react-dom@19 @types/node@20 react-dom@19 esbuild playwright-core tsx
 npx tsx ../brand-assets/suite/export.ts --check
-npx tsx --test tests/suite/disclosure.test.tsx
-npx tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2020 --typeRoots ./node_modules/@types src/index.ts tests/suite/disclosure.test.tsx ../brand-assets/suite/export.ts
+npx tsx --test tests/suite/disclosure.test.tsx tests/suite/compact.test.ts
+npx tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2020 --typeRoots ./node_modules/@types src/index.ts tests/suite/disclosure.test.tsx tests/suite/compact.test.ts ../brand-assets/suite/export.ts
 npx esbuild src/index.ts --bundle --external:react --outfile=node_modules/suite-build.mjs --format=esm
 ```
+
+## Compact v2 UI
+
+Use CompactAppBar with authorized links and an adjacent action or SuiteDrawer trigger. Supply iconSrc from the manifest for each badge. The last link for a normalized app wins. Pass the working legacy route where needed. Catalog remains outside the switcher. Use svg/networks-wordmark-dark.svg on dark surfaces.
+
+DenseTable takes columns including the row label, followed by one heading per cell. DenseList uses the labels alone. Supply stable row IDs, selected and onSelect. Arrow keys, Home and End move focus. Enter or Space selects. Use empty for loading, denial or retry content. Keep filters mounted in SuiteDrawer.
+
+ActionApprovalCard displays scope and the exact proposed changes as children. The host owns authorization, plan binding, busy state and idempotency. Pass a receipt after completion to replace the controls with a disclosure.

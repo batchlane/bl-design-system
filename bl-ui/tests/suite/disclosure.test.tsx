@@ -14,7 +14,7 @@ const { apps } = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8")) a
 };
 
 test("manifest covers the six suite apps and their standalone artwork", () => {
-  assert.deepEqual(apps.map(a => a.id), ["books", "crm", "workforce", "drive", "ai", "catalog"]);
+  assert.deepEqual(apps.map(a => a.id), ["books", "networks", "workforce", "drive", "ai", "catalog"]);
   for (const { id, name, icon, wordmark } of apps) {
     assert.equal(name, suiteApps[id].name);
     for (const file of [icon, wordmark]) {

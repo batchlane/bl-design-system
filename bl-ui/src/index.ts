@@ -40,3 +40,4 @@ export {
 } from "./Stepper";
 export { FormLabel, type FormLabelProps } from "./FormLabel";
 export { SuiteHeader, SuitePanel, type SuiteHeaderProps, type SuitePanelProps } from "./features/suite";
+export * from "./features/suite/compact";

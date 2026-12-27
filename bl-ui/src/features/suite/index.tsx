@@ -1,19 +1,19 @@
 import * as React from "react";
-import { CSS_VAR, suiteApps, suiteColors, suiteTokens, type SuiteApp } from "@bl/design-tokens";
+import { CSS_VAR, suiteApps, suiteColors, suiteTokens, suiteAppId, type SuiteAppInput } from "@bl/design-tokens";
 
 export interface SuitePanelProps extends Omit<React.ComponentPropsWithoutRef<"details">, "title"> {
   title: string;
 }
 
 export interface SuiteHeaderProps extends Omit<SuitePanelProps, "title"> {
-  app: SuiteApp;
+  app: SuiteAppInput;
   /** URL of the corresponding suite SVG. */
   iconSrc?: string;
 }
 
 const { font, space, radius, target } = suiteTokens;
 const light = suiteColors("light");
-const color = (key: keyof typeof light) => `var(${CSS_VAR[key]}, ${light[key]})`;
+export const color = (key: keyof typeof light) => `var(${CSS_VAR[key]}, ${light[key]})`;
 
 function Disclosure({
   title, app, iconSrc, children, style, ...props
@@ -48,7 +48,7 @@ function Disclosure({
         {app && !iconSrc && (
           <span aria-hidden="true" style={{
             display: "inline-block", width: space.sm, height: space.sm,
-            borderRadius: "50%", background: suiteApps[app].accent, marginInlineEnd: space.sm,
+            borderRadius: "50%", background: suiteApps[suiteAppId(app)].accent, marginInlineEnd: space.sm,
           }} />
         )}
         {title}
@@ -67,7 +67,7 @@ export function SuitePanel(props: SuitePanelProps) {
 export function SuiteHeader({ app, ...props }: SuiteHeaderProps) {
   return (
     <header>
-      <Disclosure {...props} app={app} title={suiteApps[app].name} />
+      <Disclosure {...props} app={app} title={suiteApps[suiteAppId(app)].name} />
     </header>
   );
 }
