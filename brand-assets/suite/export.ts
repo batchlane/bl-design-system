@@ -4,7 +4,7 @@ import { suiteApps, suiteColors, suiteTokens, type SuiteApp } from "../../bl-des
 
 const glyphs: Record<SuiteApp, string> = {
   books: '<path d="M21 46h23V15H21a5 5 0 0 0-5 5v24a5 5 0 0 1 5-5h23M25 16v22M32 24h5"/>',
-  crm: '<circle cx="23" cy="29" r="6"/><path d="M13 45a10 10 0 0 1 20 0M35 16h15v15h-6l-6 5v-5h-3z"/>',
+  networks: '<path d="M18 22H46L32 44Z"/><g fill="#fff" stroke="none"><circle cx="18" cy="22" r="5"/><circle cx="46" cy="22" r="5"/><circle cx="32" cy="44" r="5"/></g>',
   workforce: '<circle cx="32" cy="25" r="6"/><path d="M21 46a11 11 0 0 1 22 0M16 22a5 5 0 0 1 0 10M11 42q1-6 7-6M48 22a5 5 0 0 0 0 10M53 42q-1-6-7-6"/>',
   drive: '<path d="M14 43V20a3 3 0 0 1 3-3h10l5 6h15a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3ZM14 29h36"/>',
   ai: '<path d="M29 15Q31 32 46 34Q31 36 29 51Q27 36 12 34Q27 32 29 15ZM46 13v12M40 19h12"/>',
@@ -34,8 +34,14 @@ const apps = (Object.keys(suiteApps) as SuiteApp[]).map(id => {
 </svg>`;
   }
   emit(icon, svg(64));
-  emit(wordmark, svg(320, `
-  <text x="80" y="42" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="${suiteColors("light").textPrimary}">${name}</text>`));
+  const lockup = (mode: "light" | "dark") => svg(320, `
+  <text x="80" y="42" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="${suiteColors(mode).textPrimary}">${name}</text>`);
+  emit(wordmark, lockup("light"));
+  if (id === "networks") {
+    emit("svg/networks-wordmark-dark.svg", lockup("dark"));
+    emit("svg/crm.svg", svg(64));
+    emit("svg/crm-wordmark.svg", lockup("light"));
+  }
   return { id, name, icon, wordmark };
 });
 emit("manifest.json", { apps });
@@ -54,7 +60,7 @@ emit("tokens.json", {
       dark: group(suiteColors("dark"), "color"),
       app: group(Object.fromEntries(apps.map(({ id }) => [id, suiteApps[id].accent])), "color"),
       space: group(space, "dimension"),
-      size: group({ radius, target, body: font.body, title: font.title }, "dimension"),
+      size: group({ radius, target, row: suiteTokens.row, inspector: suiteTokens.inspector, badge: suiteTokens.badge, body: font.body, title: font.title }, "dimension"),
       family: { $type: "fontFamilies", $value: font.family },
       weight: { $type: "fontWeights", $value: String(font.weight) },
     },

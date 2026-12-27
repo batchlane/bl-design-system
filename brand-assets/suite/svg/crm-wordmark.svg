@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="Batchlane CRM">
-  <title>Batchlane CRM</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="BL Networks">
+  <title>BL Networks</title>
   <rect width="64" height="64" rx="16" fill="#2855B6"/>
-  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><circle cx="23" cy="29" r="6"/><path d="M13 45a10 10 0 0 1 20 0M35 16h15v15h-6l-6 5v-5h-3z"/></g>
-  <text x="80" y="42" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#0f172a">Batchlane CRM</text>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M18 22H46L32 44Z"/><g fill="#fff" stroke="none"><circle cx="18" cy="22" r="5"/><circle cx="46" cy="22" r="5"/><circle cx="32" cy="44" r="5"/></g></g>
+  <text x="80" y="42" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#0f172a">BL Networks</text>
 </svg>

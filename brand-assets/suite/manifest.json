@@ -7,10 +7,10 @@
       "wordmark": "svg/books-wordmark.svg"
     },
     {
-      "id": "crm",
-      "name": "Batchlane CRM",
-      "icon": "svg/crm.svg",
-      "wordmark": "svg/crm-wordmark.svg"
+      "id": "networks",
+      "name": "BL Networks",
+      "icon": "svg/networks.svg",
+      "wordmark": "svg/networks-wordmark.svg"
     },
     {
       "id": "workforce",
