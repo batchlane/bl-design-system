@@ -40,4 +40,8 @@ export {
 } from "./Stepper";
 export { FormLabel, type FormLabelProps } from "./FormLabel";
 export { SuiteHeader, SuitePanel, type SuiteHeaderProps, type SuitePanelProps } from "./features/suite";
-export * from "./features/suite/compact";
+export { SwitcherBadge, CompactAppBar, SuiteDrawer, DenseList, DenseTable, ActionApprovalCard, type DenseRow } from "./features/suite/compact";
+export * from "./features/suite/navigation";
+export * from "./features/suite/commands";
+export * from "./features/suite/receipt";
+export * from "./features/suite/verification";
