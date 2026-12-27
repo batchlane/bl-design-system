@@ -26,3 +26,4 @@ export {
 
 export type { ThemePreference, PortalType } from "./types";
 export { isThemePreference, THEME_PREFERENCES } from "./types";
+export { suiteApps, suiteColors, suiteTokens, type SuiteApp } from "./features/suite";
