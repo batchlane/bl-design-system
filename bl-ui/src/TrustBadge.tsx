@@ -92,7 +92,7 @@ export function TrustScoreBadge({
       variant={TIER_TONE[tier]}
       size={size}
       className={`font-bold ${className}`}
-      title={`BatchLane trust score: ${rounded}/100`}
+      title={`Batchlane trust score: ${rounded}/100`}
     >
       <span className="opacity-70">{label}</span>
       {rounded}
