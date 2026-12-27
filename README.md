@@ -16,6 +16,8 @@ This is a living document — when you add a token, a component, or a rule, upda
 
 Each app depends on these via `file:` references in `package.json` (e.g. `"@bl/design-tokens": "file:../packages/bl-design-tokens"`), since the apps live as sibling folders rather than in a single npm workspace. After pulling changes to any package here, run `npm install` in the consuming app to pick them up.
 
+See the [Batchlane suite](brand-assets/suite/README.md) for app marks, Penpot tokens and compact SuiteHeader and SuitePanel examples.
+
 ## @bl/design-tokens
 
 ### The palette

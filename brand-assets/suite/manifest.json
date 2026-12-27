@@ -1,0 +1,40 @@
+{
+  "apps": [
+    {
+      "id": "books",
+      "name": "BL Books",
+      "icon": "svg/books.svg",
+      "wordmark": "svg/books-wordmark.svg"
+    },
+    {
+      "id": "crm",
+      "name": "Batchlane CRM",
+      "icon": "svg/crm.svg",
+      "wordmark": "svg/crm-wordmark.svg"
+    },
+    {
+      "id": "workforce",
+      "name": "BL Workforce",
+      "icon": "svg/workforce.svg",
+      "wordmark": "svg/workforce-wordmark.svg"
+    },
+    {
+      "id": "drive",
+      "name": "BL Drive",
+      "icon": "svg/drive.svg",
+      "wordmark": "svg/drive-wordmark.svg"
+    },
+    {
+      "id": "ai",
+      "name": "Batchlane AI",
+      "icon": "svg/ai.svg",
+      "wordmark": "svg/ai-wordmark.svg"
+    },
+    {
+      "id": "catalog",
+      "name": "BL Catalog",
+      "icon": "svg/catalog.svg",
+      "wordmark": "svg/catalog-wordmark.svg"
+    }
+  ]
+}
