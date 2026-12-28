@@ -9,7 +9,7 @@ import {
 import { color, SuitePanel } from "./index";
 
 type Link = { app: SuiteAppInput; href: string; iconSrc?: string };
-const surface: React.CSSProperties = {
+export const surface: React.CSSProperties = {
   fontFamily: t.font.family + ", system-ui, sans-serif",
   fontSize: t.font.body / 16 + "rem",
   color: color("textPrimary"),
@@ -17,13 +17,13 @@ const surface: React.CSSProperties = {
   overflowWrap: "anywhere",
   minWidth: 0,
 };
-const line: React.CSSProperties = {
+export const line: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: t.space.sm,
   flexWrap: "wrap",
 };
-const control: React.CSSProperties = {
+export const control: React.CSSProperties = {
   minHeight: t.target,
   minWidth: t.target,
   font: "inherit",
@@ -219,6 +219,8 @@ type Rows = {
   rows: DenseRow[];
   selected?: string;
   onSelect: (id: string) => void;
+  expanded?: string;
+  details?: (row: DenseRow) => React.ReactNode;
   empty?: React.ReactNode;
 };
 function move(e: React.KeyboardEvent<HTMLElement>) {
@@ -251,6 +253,7 @@ function rowButton(row: DenseRow, props: Rows) {
       data-row=""
       disabled={row.disabled}
       aria-pressed={props.selected === row.id}
+      aria-expanded={props.details ? props.expanded === row.id : undefined}
       onClick={() => props.onSelect(row.id)}
       style={{
         ...control,
@@ -272,14 +275,22 @@ function rowButton(row: DenseRow, props: Rows) {
     </button>
   );
 }
-function DenseSurface({ children }: React.PropsWithChildren) {
+function DenseSurface({
+  children,
+  maxHeight,
+}: React.PropsWithChildren<{ maxHeight?: React.CSSProperties["maxHeight"] }>) {
   return (
     <div
       className="bl-dense"
       onKeyDown={move}
-      style={{ ...surface, overflowX: "auto" }}
+      style={{
+        ...surface,
+        maxHeight,
+        scrollPaddingTop: t.target,
+        overflowX: "auto",
+      }}
     >
-      <style>{`@media(any-pointer:coarse),(max-width:600px){.bl-dense{--bl-row-height:${t.target}px}}.bl-dense button[data-row]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}`}</style>
+      <style>{`@media(any-pointer:coarse),(max-width:${t.mobileBelow - 1}px){.bl-dense{--bl-row-height:${t.target}px}}.bl-dense button[data-row]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}`}</style>
       {children}
     </div>
   );
@@ -292,14 +303,22 @@ export function DenseList(props: Rows) {
         style={{ listStyle: "none", padding: 0, margin: 0 }}
       >
         {props.rows.map((row) => (
-          <li key={row.id}>{rowButton(row, props)}</li>
+          <li key={row.id}>
+            {rowButton(row, props)}
+            {props.expanded === row.id && props.details?.(row)}
+          </li>
         ))}
       </ul>
       {!props.rows.length && (props.empty ?? "No records")}
     </DenseSurface>
   );
 }
-export function DenseTable(props: Rows & { columns: string[] }) {
+export function DenseTable(
+  props: Rows & {
+    columns: string[];
+    maxHeight?: React.CSSProperties["maxHeight"];
+  },
+) {
   const pinned: React.CSSProperties = {
     position: "sticky",
     insetInlineStart: 0,
@@ -309,7 +328,7 @@ export function DenseTable(props: Rows & { columns: string[] }) {
     padding: 0,
   };
   return (
-    <DenseSurface>
+    <DenseSurface maxHeight={props.maxHeight ?? "70vh"}>
       <table
         aria-label={props.label}
         style={{
@@ -324,7 +343,16 @@ export function DenseTable(props: Rows & { columns: string[] }) {
               <th
                 key={name}
                 scope="col"
-                style={i ? { textAlign: "end" } : pinned}
+                style={{
+                  ...pinned,
+                  insetInlineStart: i ? undefined : 0,
+                  top: 0,
+                  zIndex: i ? 1 : 2,
+                  textAlign: i ? "end" : "start",
+                  paddingInline: t.space.sm,
+                  height: t.row,
+                  fontWeight: t.font.weight,
+                }}
               >
                 {name}
               </th>
@@ -333,19 +361,31 @@ export function DenseTable(props: Rows & { columns: string[] }) {
         </thead>
         <tbody>
           {props.rows.map((row) => (
-            <tr key={row.id}>
-              <th scope="row" style={pinned}>
-                {rowButton(row, props)}
-              </th>
-              {row.cells?.map((cell, i) => (
-                <td
-                  key={i}
-                  style={{ textAlign: "end", paddingInline: t.space.sm }}
-                >
-                  {cell}
-                </td>
-              ))}
-            </tr>
+            <React.Fragment key={row.id}>
+              <tr>
+                <th scope="row" style={pinned}>
+                  {rowButton(row, props)}
+                </th>
+                {row.cells?.map((cell, i) => (
+                  <td
+                    key={i}
+                    style={{ textAlign: "end", paddingInline: t.space.sm }}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+              {props.details && props.expanded === row.id && (
+                <tr>
+                  <td
+                    colSpan={props.columns.length}
+                    style={{ padding: t.space.sm }}
+                  >
+                    {props.details(row)}
+                  </td>
+                </tr>
+              )}
+            </React.Fragment>
           ))}
         </tbody>
       </table>
